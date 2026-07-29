@@ -12,8 +12,10 @@
                 <p class="text-sm text-gray-400 mt-4">Por: {{ $post->user->name ?? 'Sem autor' }}</p>
 
                 <div class="mt-6 flex gap-4">
-                    <a href="{{ route('posts.edit', $post->id) }}"
-                       class="text-sm text-yellow-600 hover:underline">Editar</a>
+                    @can('update', $post)
+    <a href="{{ route('posts.edit', $post->id) }}"
+       class="text-sm text-yellow-600 hover:underline">Editar</a>
+@endcan
                     <a href="{{ route('posts.index') }}" class="text-sm text-gray-600 hover:underline">Voltar</a>
                 </div>
             </div>
